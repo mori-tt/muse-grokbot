@@ -46,8 +46,8 @@ flowchart TD
 | 中核モデル | Muse Spark 1.3(プロンプトインジェクション耐性は「close to SOTA」と公式評価) | Grok |
 | 単位 | メインMuse+サイドチャットで並列化 | 役割ごとのBot複数体 |
 | エコシステムの強み | WhatsApp・音声 / Instagram・Facebook / Link決済 | X / Slack・Teams・会議 / GitHub系 |
-| 主な接点 | iOS・Android・Web・Mac / WhatsApp / 音声 | デスクトップ・モバイル / Slack・Teams・X / 会議 |
-| 実行環境 | 専用Secure VM(隔離Linux+本物のChromium) | ユーザー専用の常設クラウドPC(Firecracker microVM、自分の全Botで共有) |
+| 主な接点 | iOS・Android・Web・Mac / Chrome拡張 / WhatsApp・音声 | デスクトップ・モバイル / Slack・Teams・X / 会議 |
+| 実行環境 | 専用Secure VM(隔離Linux+本物のChromium) / Chrome拡張は自ブラウザのログイン済みセッション上で実行 | ユーザー専用の常設クラウドPC(Firecracker microVM、自分の全Botで共有) |
 | 自動化 | スケジュール+イベント駆動、Spaceアプリの定期更新 | ルーティン・webhook・常駐Pages |
 | 安全の仕組み | Sentinel+認証情報の代替化+使い捨てカード | Auto Review(独立レビューモデル) / Custom Rules / Vault / Enterprise DLP |
 | 料金 | 無料(週制限あり)+Power $20・Maximum $100(現時点の提供はUS・Canada・18歳以上) | Premium $30 / Super $100(3.5x) / Ultra $200(12x) + トークン従量 |
@@ -64,6 +64,7 @@ flowchart TD
 ## Muse = Meta直系
 
 - **WhatsApp+音声モード**でも直接話せる(公式トップページに「by message or with voice mode」と明記)
+- **Chrome拡張「Muse from Meta」**でブラウザのサイドパネルからも使える — 自分のログイン済みセッション上で動くので、ログインまわりの処理がセキュアなままスムーズに(詳しくは後述の【2026/12追記】節)
 - **Instagram / Facebook** コネクタでMeta系アプリと連携。**Muse for Small Business** では Asana・Box・Canva・Dropbox・Figma・QuickBooks・Klaviyo・Notion・Shopify・Slack・Stripe・Zoom 等のビジネス系コネクタ+FB/IG/Meta広告のワンクリック接続
 - 料金は**基本無料(週あたりの利用上限あり)+Power $20/月(毎週5億トークン)・Maximum $100/月(毎週30億トークン)**。公式FAQ上の提供地域はUS・Canada・18歳以上と明記(「今後さらなる市場へ」とのこと)
 - 決済は Link(Stripe製)のワンタイムカード — カード番号を見せない
@@ -210,6 +211,17 @@ Muse専用のプライバシーポリシーがつい先日更新されていて�
 - 認定慈善団体への寄付を選ぶと**Metaが同額を上乗せ**する仕組みも
 
 公式いわく「$300Kの最高額は他の主要AIラボの公表最大額の数倍」で、「Muse isn't immune to attack. Prompt injection remains an open problem」と無敵ではないことも明言しています。こういう「実際に刺さった例を金額つきで公開する」姿勢は、設計が本気度の裏付けになっています。
+
+## 【2026/12追記】Chrome拡張「Muse from Meta」でログインまわりがスムーズに
+
+発表後の新情報です。Chrome Web Storeで公開されている公式拡張「[Muse from Meta](https://chromewebstore.google.com/detail/muse-from-meta/jnakhhjmpmoohbjgfccbccfoifnmbdjd)」を入れてみたところ、**ログインまわりの処理がセキュアなまま格段にスムーズ**になりました。
+
+- **ChromeのサイドパネルにMuseが常駐**: 見ているページを離れずに会話を続けられ、フォーム入力・価格比較・返金フォロー・調査〜予約までブラウザ上のタスクをその場で丸ごと依頼できます
+- **自分のログイン済みセッションで動く**: 実際に使っているブラウザ上で動作するため、これまでSecure VM内のChromiumで必要だった**再ログインや認証情報の受け渡しが不要**に。ログインが絡むサービス連携系タスクの体験が大きく改善しました
+- **コントロールの思想は据え置き**: 実行前の承認(「Approve actions before they happen」)、全アクティビティログ、コネクタはいつでも取り消し可能。メール・カレンダー・Instagram/Facebook・金融・健康データは自分で選んでリンクする設計で、Sentinelの「提案→許可」モデルと同じ思想です
+- **規模も本格化**: ストア上の数字は**100万ユーザー・評価4.6/5(375件)**、v2.1.86(2026/12/11更新)、44言語(日本語対応)、2.65MiB、開発元はMeta Platforms, Inc.
+
+ストア説明文の最後に「**Muse may be inaccurate or take unexpected actions, so check in to keep it on track and intervene as needed**」(間違えることもあるので様子を見て介入せよ)と正直に書いてあるのも、バグバウンティの記事と同じ姿勢で好印象です。接点としてiOS・Android・Web・Mac・WhatsApp・音声に加えて、いちばん使うブラウザの中にMuseが入った形——ログイン済みの日常業務を任せるほど効果が大きいアップデートです。
 
 # Grok Bot の中身を深掘り
 
@@ -460,7 +472,7 @@ flowchart LR
 
 # 出典・参考リンク
 
-この記事の製品仕様はすべて一次情報で確認しています(確認日: 2026/11/19)。
+この記事の製品仕様はすべて一次情報で確認しています(確認日: 2026/11/19、Chrome拡張まわりのみ2026/12/13追記)。
 
 **Muse(Meta)**
 
@@ -474,6 +486,7 @@ flowchart LR
 - [Stripe newsroom](https://stripe.com/newsroom/news/stripe-helps-meta-muse-shop-with-link) — Link agent wallet発表(2026/9/8)。Link加盟店100万社超・ユーザー3億人超・ワンタイム仮想カードは事前承認額に限定
 - [Simon Willison「The lethal trifecta」](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) — Muse公式ブログも引用するPI前提条件の原典(2025/6/16)
 - [bugbounty.meta.com](https://bugbounty.meta.com) — Museバグバウンティ窓口
+- [Chrome Web Store「Muse from Meta」](https://chromewebstore.google.com/detail/muse-from-meta/jnakhhjmpmoohbjgfccbccfoifnmbdjd) — 公式Chrome拡張(v2.1.86・2026/12/11更新・100万ユーザー・評価4.6)
 
 **Grok Bot(xAI)**
 

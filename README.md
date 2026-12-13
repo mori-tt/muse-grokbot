@@ -1,7 +1,7 @@
 # Muse × Grok Bot 活用ガイド
 
 2026/11/19 LT勉強会の発表資料。Muse(Meta)とGrok Bot(xAI)の基本・仕組み・実運用を
-スライド形式で解説するサイト。全20枚。
+スライド形式で解説するサイト。全21枚(Chrome拡張「Muse from Meta」追記済み)。
 
 - **公開URL**: https://mori-tt.github.io/muse-grokbot/
 - **記事版**: `zenn-article.md`(Zenn用Markdown、コピペで投稿可能)
@@ -40,5 +40,6 @@ npx gh-pages -d dist
 製品仕様はすべて一次情報で検証済み(詳細はスライド「出典・参考リンク」):
 muse.ai / muse.ai/blog(設計・セキュリティ・バウンティ実績) / muse.ai/security-and-privacy / muse.ai/business /
 meta.com/help(権限・購入・Museサブスク料金) / about.fb.com/news(Muse Small Business発表) / stripe.com/newsroom /
+Chrome Web Store(Muse from Meta 拡張機能) /
 x.ai/bot / x.ai/news/grok-bot-1-0 / docs.x.ai(grok-bot全ページ: meetings・teams・routines・files・computer・approvals・team-bots・vault・bots・chat・mobile・security等) /
 x.ai/bot/marketplace / x.ai/changelog/bot / trust.cursor.com

@@ -141,7 +141,7 @@ export const slides = [
               Meta製のパーソナルエージェント。<b className="text-slate-200">サイドチャットを何本も立ち上げて
               並列で仕事を進められる</b>ので、実質「1人」ではなく量産も可能。
             </p>
-            <p className="mt-3 text-xs text-slate-500">muse.ai / iOS・Android・Web・Mac / WhatsApp・音声</p>
+            <p className="mt-3 text-xs text-slate-500">muse.ai / iOS・Android・Web・Mac / Chrome拡張 / WhatsApp・音声</p>
           </Card>
           <Card accent="grok" title="Grok Bot — 分身を量産できる同僚">
             <p>
@@ -325,7 +325,7 @@ export const slides = [
         <ol className="mt-10 space-y-4">
           {[
             ['ゴールを伝える', '「来月の出張の手配をして」など目的ベースでOK。まとめて複数投げてもいい'],
-            ['Museが計画・実行', 'Secure VM上で専用ブラウザサブエージェントが操作。アプリを閉じても裏で動く'],
+            ['Museが計画・実行', 'Secure VM上で専用ブラウザサブエージェントが操作(Chrome拡張なら自分のブラウザ上でも)。アプリを閉じても裏で動く'],
             ['重要操作は承認', 'Sentinel+承認カードの2重チェック。送信・購入前に確実に止められる'],
             ['進捗は通知&ログで把握', '意味のある変化がある時だけ通知。アバターをタップすれば全活動ログが見える'],
           ].map(([t, d], i) => (
@@ -344,13 +344,54 @@ export const slides = [
     ),
   },
   {
+    id: 'muse-chrome',
+    section: 'Muse',
+    title: 'Muse from Meta(Chrome拡張)',
+    content: (
+      <div className="stagger">
+        <SlideHead
+          accent="muse" no="07"
+          kicker="New — Chrome Extension"
+          title="Chrome拡張で、ログインまわりが一気に楽になった"
+          sub="「Muse from Meta」— ブラウザのサイドパネルにMuseが常駐(v2.1.86・2026/12/11更新)"
+        />
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          <Card accent="muse" title="開いているページの隣にMuse" icon="🧭">
+            Chromeのサイドパネルに常駐し、<b className="text-slate-200">ページを離れずに会話を続けられる</b>。
+            フォーム入力・価格比較・返金フォローから調査〜予約まで、
+            ブラウザ上のタスクを丸ごと依頼できる。
+          </Card>
+          <Card accent="muse" title="自分のログイン済みセッションで動く" icon="🔑">
+            実際に使っているブラウザ上で動くので、<b className="text-slate-200">VM内ブラウザへの
+            再ログインや認証の受け渡しが不要に</b>。ログインまわりの処理が
+            セキュアなまま格段にスムーズになった。
+          </Card>
+          <Card accent="muse" title="コントロールは据え置き" icon="🛡️">
+            実行前の承認・全アクティビティログ・コネクタはいつでも取り消し可能。
+            メール・カレンダー・Instagram/Facebook・金融・健康データは
+            <b className="text-slate-200">自分で選んでリンク</b>する設計 — Sentinelの思想そのまま。
+          </Card>
+          <Card accent="muse" title="規模も本格化" icon="📈">
+            Chrome Web Store: <b className="text-slate-200">100万ユーザー・評価4.6(375件)</b>。
+            44言語(日本語対応)・2.65MiB。ストアの注意書き
+            「間違えることもあるので介入しながら使え」も正直。
+          </Card>
+        </div>
+        <div className="mt-6 rounded-2xl border border-line bg-panel/80 p-5 text-left text-sm text-slate-400">
+          <b className="text-slate-200">接点の広がり:</b> iOS・Android・Web・Mac・WhatsApp・音声に加え、
+          いちばん使うブラウザの中にMuseが入った形。ログイン済みの日常業務ほど効果が大きい。
+        </div>
+      </div>
+    ),
+  },
+  {
     id: 'grok-about',
     section: 'Grok Bot',
     title: 'Grok Botとは',
     content: (
       <div className="stagger">
         <SlideHead
-          accent="grok" no="07"
+          accent="grok" no="08"
           kicker="Grok Bot Basics"
           title="Grok Bot = 仕事を任せられるAIチームメイト"
           sub="「AI teammates you can give real work to」— 1.0(2026/11リリース)で3方向に強化"
@@ -386,7 +427,7 @@ export const slides = [
     content: (
       <div className="stagger">
         <SlideHead
-          accent="grok" no="08"
+          accent="grok" no="09"
           kicker="Grok Bot Features"
           title="Grok Botの6つの特徴"
         />
@@ -427,7 +468,7 @@ export const slides = [
     content: (
       <div className="stagger">
         <SlideHead
-          accent="grok" no="09"
+          accent="grok" no="10"
           kicker="Marketplace"
           title="Botは「作る」だけでなく「インストール」もできる"
           sub="x.ai/bot/marketplace — 公式+コミュニティ製のBotをワンクリック追加"
@@ -461,7 +502,7 @@ export const slides = [
     content: (
       <div className="stagger">
         <SlideHead
-          accent="muse" no="10"
+          accent="muse" no="11"
           kicker="Comparison"
           title="似ているようで得意領域が違う"
         />
@@ -480,8 +521,8 @@ export const slides = [
                 ['中核モデル', 'Muse Spark 1.3(PI耐性「close to SOTA」と公式評価)', 'Grok'],
                 ['単位', 'メインMuse+サイドチャットで並列化', '役割ごとのBot 複数体'],
                 ['エコシステムの強み', 'WhatsApp・音声 / Instagram・Facebook / Link決済', 'X / Slack・Teams・会議 / GitHub系'],
-                ['主な接点', 'iOS・Android・Web・Mac / WhatsApp / 音声', 'デスクトップ・モバイル / Slack・Teams・X / 会議'],
-                ['実行環境', '専用Secure VM(隔離Linux+本物のChromium)', 'ユーザー専用常設PC(Firecracker microVM・全Bot共有)'],
+                ['主な接点', 'iOS・Android・Web・Mac / Chrome拡張 / WhatsApp・音声', 'デスクトップ・モバイル / Slack・Teams・X / 会議'],
+                ['実行環境', '専用Secure VM(隔離Linux+本物のChromium) / Chrome拡張は自ブラウザのログイン済みセッション上で実行', 'ユーザー専用常設PC(Firecracker microVM・全Bot共有)'],
                 ['自動化', 'スケジュール+イベント駆動、Spaceアプリの定期更新', 'ルーティン・webhook・常駐Pages'],
                 ['安全の仕組み', 'Sentinel+認証情報の代替化+使い捨てカード', 'Auto Review(独立モデル)/Custom Rules/Vault/Enterprise DLP'],
                 ['料金', '無料(週制限)+Power $20 / Maximum $100(現状US・CA・18+)', 'Premium $30 / Super $100(3.5x) / Ultra $200(12x)+従量'],
@@ -505,7 +546,7 @@ export const slides = [
     content: (
       <div className="stagger">
         <SlideHead
-          accent="grok" no="11"
+          accent="grok" no="12"
           kicker="My Grok Bot — Measured"
           title="自分のGrok Bot、観測してみた"
           sub="ローカルの使用データを分析した結果(2026/10/10〜11/18)"
@@ -544,7 +585,7 @@ export const slides = [
     content: (
       <div className="stagger">
         <SlideHead
-          accent="grok" no="12"
+          accent="grok" no="13"
           kicker="My Usage #1"
           title="ニュースを「視点」で切り分ける分析軍団"
           sub="同じニュースを複数の時間軸・領域で解説させる。自分は読んで問いを深めるだけ"
@@ -589,7 +630,7 @@ export const slides = [
     content: (
       <div className="stagger">
         <SlideHead
-          accent="grok" no="13"
+          accent="grok" no="14"
           kicker="My Usage #2"
           title="最も作り込んだBot「トレード参謀」"
           sub="Botと一緒に設計して作った、ルーティン+Pagesの複合監視システム"
@@ -635,7 +676,7 @@ export const slides = [
     content: (
       <div className="stagger">
         <SlideHead
-          accent="grok" no="14"
+          accent="grok" no="15"
           kicker="My Usage #3"
           title="チャットを超えて: Botを「開発基盤」にする"
           sub="Cursor基盤だからこそできる、開発者向けの使い方"
@@ -671,7 +712,7 @@ export const slides = [
     content: (
       <div className="stagger">
         <SlideHead
-          accent="muse" no="15"
+          accent="muse" no="16"
           kicker="My Muse Usage #1"
           title="Museの「Space」にアプリを量産している"
           sub="サイドチャットを複数立ち上げて並行制作。ライブラリに11個のスペース — 作るだけでなく定期更新・改修まで任せている(実データ)"
@@ -716,7 +757,7 @@ export const slides = [
     content: (
       <div className="stagger">
         <SlideHead
-          accent="muse" no="16"
+          accent="muse" no="17"
           kicker="My Muse Usage #2"
           title="メールを読み、先回りして知らせてくる"
           sub="チャット履歴から見えた、プロアクティブ秘書としての実態"
@@ -756,7 +797,7 @@ export const slides = [
     content: (
       <div className="stagger">
         <SlideHead
-          accent="muse" no="17"
+          accent="muse" no="18"
           kicker="Tips"
           title="使い分けと、上手な任せ方"
         />
@@ -794,7 +835,7 @@ export const slides = [
     content: (
       <div className="stagger">
         <SlideHead
-          accent="muse" no="18"
+          accent="muse" no="19"
           kicker="References"
           title="この資料のエビデンス"
           sub="製品仕様はすべて一次情報(公式サイト・公式ブログ・公式ドキュメント)で確認済み"
@@ -809,6 +850,7 @@ export const slides = [
               <li>・muse.ai/blog/securing-muse — バウンティ累計$1.2M+支払い(David Singleton, 2026/11/2)</li>
               <li>・muse.ai/security-and-privacy・/business / meta.com/help — 権限・購入・料金プラン</li>
               <li>・stripe.com/newsroom・Meta Newsroom — Link agent wallet・Muse Small Business発表</li>
+              <li>・Chrome Web Store「Muse from Meta」— Chrome拡張(v2.1.86・100万ユーザー・評価4.6)</li>
             </ul>
           </div>
           <div className="rounded-2xl border border-grok/40 bg-grok/5 p-6 text-left">
