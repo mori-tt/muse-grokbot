@@ -421,13 +421,54 @@ export const slides = [
     ),
   },
   {
+    id: 'muse-chrome-usage',
+    section: 'Muse',
+    title: '拡張の使い方(実例)',
+    content: (
+      <div className="stagger">
+        <SlideHead
+          accent="muse" no="09"
+          kicker="Real-world Usage"
+          title="公開レポートから見えた「使い方の型」"
+          sub="複数の実践記・実機検証を集約 — 便利さの本髄と正直な限界"
+        />
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          <Card accent="muse" title="最多パターンは「見る」系" icon="👀">
+            「開いて、読んで、報告してもらう」に落ち着くユーザーが多い。
+            ログイン済みのX投稿確認・Driveの存在チェック・
+            <b className="text-slate-200">YouTube文字起こしからの要約(再生せず)</b>など。
+          </Card>
+          <Card accent="muse" title="コネクタ未対応サービスの「裏口」" icon="🚪">
+            NotebookLM・Geminiなど専用コネクタが無いサービスも、
+            <b className="text-slate-200">ログイン済みタブを渡せば読める・ボタンも押せる</b>。
+            マインドマップ生成まで代行させた実測例あり。
+          </Card>
+          <Card accent="muse" title="候補出しは任せ、選ぶのは人" icon="🛒">
+            ヨドバシで条件を伝え→候補3台を別タブで開いて比較表まで作成。
+            「並べるのはAI、写真を見て選ぶのは自分」。
+            退会手続きの代行例でも<b className="text-slate-200">確定ボタン直前に選択肢提示</b>があった。
+          </Card>
+          <Card accent="muse" title="正直な限界" icon="🐢">
+            長文の記事入力は<b className="text-slate-200">1文字ずつで「尋常じゃなく遅い」</b>実報告。
+            ボタン操作・短いフォーム・確認系が現実解。
+            鉄則は<b className="text-slate-200">「渡す範囲と止まる場所」を先に依頼文へ書く</b>。
+          </Card>
+        </div>
+        <div className="mt-6 rounded-2xl border border-line bg-panel/80 p-5 text-left text-sm text-slate-400">
+          <b className="text-slate-200">共通ルール:</b> 「送信・確定・購入は人が押す」。
+          不可逆操作の直前で選択肢を出してくる挙動と相性がいい。出典: ASCII.jp実践記・各種公開レポート
+        </div>
+      </div>
+    ),
+  },
+  {
     id: 'grok-about',
     section: 'Grok Bot',
     title: 'Grok Botとは',
     content: (
       <div className="stagger">
         <SlideHead
-          accent="grok" no="09"
+          accent="grok" no="10"
           kicker="Grok Bot Basics"
           title="Grok Bot = 仕事を任せられるAIチームメイト"
           sub="「AI teammates you can give real work to」— 1.0(2026/11リリース)で3方向に強化"
@@ -463,7 +504,7 @@ export const slides = [
     content: (
       <div className="stagger">
         <SlideHead
-          accent="grok" no="10"
+          accent="grok" no="11"
           kicker="Grok Bot Features"
           title="Grok Botの6つの特徴"
         />
@@ -504,7 +545,7 @@ export const slides = [
     content: (
       <div className="stagger">
         <SlideHead
-          accent="grok" no="11"
+          accent="grok" no="12"
           kicker="Marketplace"
           title="Botは「作る」だけでなく「インストール」もできる"
           sub="x.ai/bot/marketplace — 公式+コミュニティ製のBotをワンクリック追加"
@@ -538,7 +579,7 @@ export const slides = [
     content: (
       <div className="stagger">
         <SlideHead
-          accent="muse" no="12"
+          accent="muse" no="13"
           kicker="Comparison"
           title="似ているようで得意領域が違う"
         />
@@ -582,7 +623,7 @@ export const slides = [
     content: (
       <div className="stagger">
         <SlideHead
-          accent="grok" no="13"
+          accent="grok" no="14"
           kicker="My Grok Bot — Measured"
           title="自分のGrok Bot、観測してみた"
           sub="ローカルの使用データを分析した結果(2026/10/10〜11/18)"
@@ -621,7 +662,7 @@ export const slides = [
     content: (
       <div className="stagger">
         <SlideHead
-          accent="grok" no="14"
+          accent="grok" no="15"
           kicker="My Usage #1"
           title="ニュースを「視点」で切り分ける分析軍団"
           sub="同じニュースを複数の時間軸・領域で解説させる。自分は読んで問いを深めるだけ"
@@ -666,7 +707,7 @@ export const slides = [
     content: (
       <div className="stagger">
         <SlideHead
-          accent="grok" no="15"
+          accent="grok" no="16"
           kicker="My Usage #2"
           title="最も作り込んだBot「トレード参謀」"
           sub="Botと一緒に設計して作った、ルーティン+Pagesの複合監視システム"
@@ -712,7 +753,7 @@ export const slides = [
     content: (
       <div className="stagger">
         <SlideHead
-          accent="grok" no="16"
+          accent="grok" no="17"
           kicker="My Usage #3"
           title="チャットを超えて: Botを「開発基盤」にする"
           sub="Cursor基盤だからこそできる、開発者向けの使い方"
@@ -748,7 +789,7 @@ export const slides = [
     content: (
       <div className="stagger">
         <SlideHead
-          accent="muse" no="17"
+          accent="muse" no="18"
           kicker="My Muse Usage #1"
           title="Museの「Space」にアプリを量産している"
           sub="サイドチャットを複数立ち上げて並行制作。ライブラリに11個のスペース — 作るだけでなく定期更新・改修まで任せている(実データ)"
@@ -793,7 +834,7 @@ export const slides = [
     content: (
       <div className="stagger">
         <SlideHead
-          accent="muse" no="18"
+          accent="muse" no="19"
           kicker="My Muse Usage #2"
           title="メールを読み、先回りして知らせてくる"
           sub="チャット履歴から見えた、プロアクティブ秘書としての実態"
@@ -833,7 +874,7 @@ export const slides = [
     content: (
       <div className="stagger">
         <SlideHead
-          accent="muse" no="19"
+          accent="muse" no="20"
           kicker="Tips"
           title="使い分けと、上手な任せ方"
         />
@@ -871,7 +912,7 @@ export const slides = [
     content: (
       <div className="stagger">
         <SlideHead
-          accent="muse" no="20"
+          accent="muse" no="21"
           kicker="References"
           title="この資料のエビデンス"
           sub="製品仕様はすべて一次情報(公式サイト・公式ブログ・公式ドキュメント)で確認済み"
