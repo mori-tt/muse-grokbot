@@ -107,8 +107,7 @@ export const slides = [
           <Chip accent="grok">xAI製 AIチームメイト</Chip>
         </div>
         <p className="mt-10 text-sm text-slate-400">
-          LT勉強会 2026.11.19
-          <span className="mx-3 text-slate-700">/</span>
+          発表:{' '}
           <a href="https://x.com/morimoli_777" target="_blank" rel="noreferrer"
              className="text-slate-300 underline underline-offset-4">
             X: @morimoli_777
@@ -353,33 +352,70 @@ export const slides = [
           accent="muse" no="07"
           kicker="New — Chrome Extension"
           title="Chrome拡張で、ログインまわりが一気に楽になった"
-          sub="「Muse from Meta」— ブラウザのサイドパネルにMuseが常駐(v2.1.86・2026/12/11更新)"
+          sub="「Muse from Meta」— 自分のブラウザの専用タブグループ内だけで動く(v2.1.86・2026/12/11更新)"
         />
         <div className="mt-10 grid gap-5 md:grid-cols-2">
-          <Card accent="muse" title="開いているページの隣にMuse" icon="🧭">
-            Chromeのサイドパネルに常駐し、<b className="text-slate-200">ページを離れずに会話を続けられる</b>。
-            フォーム入力・価格比較・返金フォローから調査〜予約まで、
-            ブラウザ上のタスクを丸ごと依頼できる。
+          <Card accent="muse" title="仕組み: 専用タブグループの中だけ" icon="🧭">
+            サイドパネルに常駐し、Museが操作できるのは<b className="text-slate-200">「Museのグループ」で
+            開いたタブの中だけ</b>(Meta公式ヘルプ明記)。自分のタブには触れない。
+            「このブラウザーを使う」スイッチをONにした時だけ動く。
           </Card>
-          <Card accent="muse" title="自分のログイン済みセッションで動く" icon="🔑">
-            実際に使っているブラウザ上で動くので、<b className="text-slate-200">VM内ブラウザへの
-            再ログインや認証の受け渡しが不要に</b>。ログインまわりの処理が
-            セキュアなまま格段にスムーズになった。
+          <Card accent="muse" title="読み取りは段階的(実機検証)" icon="🔑">
+            開いているページの<b className="text-slate-200">タイトル+URLは常時</b>伝わるが、
+            中身(住所・カード番号)は「このタブを操作してもらう」を<b className="text-slate-200">押すまで
+            読まれない</b>と実測済み。再ログイン不要はここが効いている。
           </Card>
-          <Card accent="muse" title="コントロールは据え置き" icon="🛡️">
-            実行前の承認・全アクティビティログ・コネクタはいつでも取り消し可能。
-            メール・カレンダー・Instagram/Facebook・金融・健康データは
-            <b className="text-slate-200">自分で選んでリンク</b>する設計 — Sentinelの思想そのまま。
+          <Card accent="muse" title="VM版と違う実利" icon="🚀">
+            自分のChrome+自分の回線で動くので、VMブラウザで弾かれたサイト
+            (Amazonエラー・x.comの403等)も通りやすい。
+            操作の様子は<b className="text-slate-200">自分の画面でそのまま見える</b>。
           </Card>
-          <Card accent="muse" title="規模も本格化" icon="📈">
-            Chrome Web Store: <b className="text-slate-200">100万ユーザー・評価4.6(375件)</b>。
-            44言語(日本語対応)・2.65MiB。ストアの注意書き
-            「間違えることもあるので介入しながら使え」も正直。
+          <Card accent="muse" title="1ヶ月で約11倍に伸びた" icon="📈">
+            11月中旬の静かな公開時は9万ユーザー(4.8/127件)→ 現在
+            <b className="text-slate-200">100万・4.6(375件)</b>。44言語・日本語対応・無料プランでも可。
+            <p className="mt-2 text-xs text-slate-500">類似名の非公式拡張「Muse AI Companion」等に注意 — 提供元がMetaか必ず確認</p>
+          </Card>
+        </div>
+      </div>
+    ),
+  },
+  {
+    id: 'muse-chrome-safety',
+    section: 'Muse',
+    title: '拡張版の安全設計',
+    content: (
+      <div className="stagger">
+        <SlideHead
+          accent="muse" no="08"
+          kicker="Extension Safety"
+          title="「秘密を渡さない」から「そもそも渡さない」へ"
+          sub="VM版は認証情報を隠して使う設計。拡張版は自分のブラウザで完結するので搬送経路自体がない"
+        />
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
+          <Card accent="muse" title="見えないもの(公式明記)" icon="🙈">
+            保存済みパスワード・閲覧履歴・Chrome設定はMuseに表示されない。
+            ページ上のパスワードも<b className="text-slate-200">読み取り前にテキストから除去</b>。
+            使わせたくないアカウントはリンク前にログアウト、の一点で防げる。
+          </Card>
+          <Card accent="muse" title="残るもの=自分の足跡" icon="👣">
+            訪問は<b className="text-slate-200">自分の閲覧履歴・Googleアカウントに残り</b>、
+            サイト側が活動を自分に紐付けうる。広告・おすすめに影響する場合あり。
+            「先週アクセスした全URLを表示して」とチャットで監査できる。
+          </Card>
+          <Card accent="muse" title="承認は5段階" icon="✋">
+            1回だけ/このタスク/<b className="text-slate-200">このサイト</b>/常に/却下。
+            「このサイトを許可」は拡張版特有の粒度。
+            初期は「このタスクを許可」までに留めるのが安全。
+          </Card>
+          <Card accent="muse" title="いつでも即引き継ぎ" icon="🛑">
+            <b className="text-slate-200">ページをクリック・Esc・タブをグループ外へ移動</b>の
+            どれでも即座に制御が戻る。活動ログあり・拡張はいつでもアンインストール可。
           </Card>
         </div>
         <div className="mt-6 rounded-2xl border border-line bg-panel/80 p-5 text-left text-sm text-slate-400">
-          <b className="text-slate-200">接点の広がり:</b> iOS・Android・Web・Mac・WhatsApp・音声に加え、
-          いちばん使うブラウザの中にMuseが入った形。ログイン済みの日常業務ほど効果が大きい。
+          <b className="text-slate-200">使い分け:</b> 拡張版=ログイン済み環境・対ボット・画面が見える即時性が強み(
+          PCでChrome起動中のみ・モバイル非対応)。VM版=端末不要で裏で動き続ける。
+          バックグラウンド監視はVM、ログイン依存の対面作業は拡張が向く。
         </div>
       </div>
     ),
@@ -391,7 +427,7 @@ export const slides = [
     content: (
       <div className="stagger">
         <SlideHead
-          accent="grok" no="08"
+          accent="grok" no="09"
           kicker="Grok Bot Basics"
           title="Grok Bot = 仕事を任せられるAIチームメイト"
           sub="「AI teammates you can give real work to」— 1.0(2026/11リリース)で3方向に強化"
@@ -427,7 +463,7 @@ export const slides = [
     content: (
       <div className="stagger">
         <SlideHead
-          accent="grok" no="09"
+          accent="grok" no="10"
           kicker="Grok Bot Features"
           title="Grok Botの6つの特徴"
         />
@@ -468,7 +504,7 @@ export const slides = [
     content: (
       <div className="stagger">
         <SlideHead
-          accent="grok" no="10"
+          accent="grok" no="11"
           kicker="Marketplace"
           title="Botは「作る」だけでなく「インストール」もできる"
           sub="x.ai/bot/marketplace — 公式+コミュニティ製のBotをワンクリック追加"
@@ -502,7 +538,7 @@ export const slides = [
     content: (
       <div className="stagger">
         <SlideHead
-          accent="muse" no="11"
+          accent="muse" no="12"
           kicker="Comparison"
           title="似ているようで得意領域が違う"
         />
@@ -546,7 +582,7 @@ export const slides = [
     content: (
       <div className="stagger">
         <SlideHead
-          accent="grok" no="12"
+          accent="grok" no="13"
           kicker="My Grok Bot — Measured"
           title="自分のGrok Bot、観測してみた"
           sub="ローカルの使用データを分析した結果(2026/10/10〜11/18)"
@@ -585,7 +621,7 @@ export const slides = [
     content: (
       <div className="stagger">
         <SlideHead
-          accent="grok" no="13"
+          accent="grok" no="14"
           kicker="My Usage #1"
           title="ニュースを「視点」で切り分ける分析軍団"
           sub="同じニュースを複数の時間軸・領域で解説させる。自分は読んで問いを深めるだけ"
@@ -630,7 +666,7 @@ export const slides = [
     content: (
       <div className="stagger">
         <SlideHead
-          accent="grok" no="14"
+          accent="grok" no="15"
           kicker="My Usage #2"
           title="最も作り込んだBot「トレード参謀」"
           sub="Botと一緒に設計して作った、ルーティン+Pagesの複合監視システム"
@@ -676,7 +712,7 @@ export const slides = [
     content: (
       <div className="stagger">
         <SlideHead
-          accent="grok" no="15"
+          accent="grok" no="16"
           kicker="My Usage #3"
           title="チャットを超えて: Botを「開発基盤」にする"
           sub="Cursor基盤だからこそできる、開発者向けの使い方"
@@ -712,7 +748,7 @@ export const slides = [
     content: (
       <div className="stagger">
         <SlideHead
-          accent="muse" no="16"
+          accent="muse" no="17"
           kicker="My Muse Usage #1"
           title="Museの「Space」にアプリを量産している"
           sub="サイドチャットを複数立ち上げて並行制作。ライブラリに11個のスペース — 作るだけでなく定期更新・改修まで任せている(実データ)"
@@ -757,7 +793,7 @@ export const slides = [
     content: (
       <div className="stagger">
         <SlideHead
-          accent="muse" no="17"
+          accent="muse" no="18"
           kicker="My Muse Usage #2"
           title="メールを読み、先回りして知らせてくる"
           sub="チャット履歴から見えた、プロアクティブ秘書としての実態"
@@ -797,7 +833,7 @@ export const slides = [
     content: (
       <div className="stagger">
         <SlideHead
-          accent="muse" no="18"
+          accent="muse" no="19"
           kicker="Tips"
           title="使い分けと、上手な任せ方"
         />
@@ -835,7 +871,7 @@ export const slides = [
     content: (
       <div className="stagger">
         <SlideHead
-          accent="muse" no="19"
+          accent="muse" no="20"
           kicker="References"
           title="この資料のエビデンス"
           sub="製品仕様はすべて一次情報(公式サイト・公式ブログ・公式ドキュメント)で確認済み"
@@ -851,6 +887,7 @@ export const slides = [
               <li>・muse.ai/security-and-privacy・/business / meta.com/help — 権限・購入・料金プラン</li>
               <li>・stripe.com/newsroom・Meta Newsroom — Link agent wallet・Muse Small Business発表</li>
               <li>・Chrome Web Store「Muse from Meta」— Chrome拡張(v2.1.86・100万ユーザー・評価4.6)</li>
+              <li>・meta.com/help「Museエージェントのウェブ閲覧方法」「ガイダンスと承認」— 拡張の仕様・5段階承認</li>
             </ul>
           </div>
           <div className="rounded-2xl border border-grok/40 bg-grok/5 p-6 text-left">
@@ -906,7 +943,7 @@ export const slides = [
           </div>
         </div>
         <p className="mt-14 text-sm text-slate-500">
-          LT勉強会 2026.11.19 —{' '}
+          発表:{' '}
           <a href="https://x.com/morimoli_777" target="_blank" rel="noreferrer"
              className="text-slate-400 underline underline-offset-4">
             @morimoli_777
